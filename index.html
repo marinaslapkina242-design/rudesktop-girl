@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9b86c">
+<title>RuDesktop — Деревня Сухое</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e9b86c;
+    color: #38291e;
+    overflow-x: hidden;
+}
+
+/* Деревенский фон */
+
+.sky {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#fbd58b 0%, #edbd76 55%, #c98e4c 100%);
+}
+
+.sun {
+    position: absolute;
+    top: 45px;
+    right: 12%;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #fff5a6;
+    box-shadow: 0 0 70px #fff3a0;
+    animation: sun 4s infinite alternate;
+}
+
+@keyframes sun {
+    to { box-shadow: 0 0 110px #fff3a0; }
+}
+
+.hills {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 45%;
+    background:
+      radial-gradient(ellipse at 20% 100%, #d9a05e 0 45%, transparent 46%),
+      radial-gradient(ellipse at 80% 100%, #c88d4e 0 50%, transparent 51%),
+      #e6b56f;
+}
+
+.tree {
+    position: absolute;
+    bottom: 190px;
+    left: 8%;
+    font-size: 85px;
+    filter: sepia(1);
+}
+
+.tree.two {
+    left: auto;
+    right: 12%;
+    font-size: 65px;
+}
+
+/* Табличка */
+
+.village-sign {
+    position: absolute;
+    bottom: 230px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #d7ad72;
+    border: 3px solid #543a27;
+    padding: 9px 18px;
+    font-weight: bold;
+    box-shadow: 4px 5px 0 #805b37;
+    white-space: nowrap;
+}
+
+/* Верх */
+
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 1050px;
+    margin: auto;
+    padding: 25px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #fff1d2;
+    border: 3px solid #593d27;
+    padding: 17px 22px;
+    box-shadow: 5px 5px 0 #8e6239;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.live {
+    background: #bd2923;
+    color: white;
+    padding: 9px 14px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* Основной блок */
+
+.hero {
+    margin-top: 40px;
+    padding: 40px 25px;
+    text-align: center;
+    background: #fff0d0;
+    border: 4px solid #553b27;
+    box-shadow: 8px 8px 0 #91643b;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 7vw, 58px);
+    text-transform: uppercase;
+    color: #613b26;
+    text-shadow: 3px 3px #e6b875;
+}
+
+.hero p {
+    margin: 18px auto;
+    max-width: 600px;
+    line-height: 1.7;
+    font-weight: bold;
+    color: #735136;
+}
+
+.emoji {
+    font-size: 70px;
+    margin-bottom: 15px;
+}
+
+/* Кнопки */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 17px 24px;
+    background: #b52e25;
+    color: white;
+    border: 3px solid #58251c;
+    box-shadow: 4px 4px 0 #75432c;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    background: #d44b36;
+}
+
+.btn.secondary {
+    background: #5b7544;
+    border-color: #354c29;
+}
+
+/* Новости */
+
+.section {
+    margin-top: 30px;
+    padding: 30px;
+    background: #fff0d0;
+    border: 3px solid #593d27;
+    box-shadow: 6px 6px 0 #91643b;
+}
+
+.section h2 {
+    margin-bottom: 18px;
+    color: #693e25;
+    font-size: 23px;
+}
+
+.section p {
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.news-label {
+    display: block;
+    margin: -30px -30px 25px;
+    padding: 12px 18px;
+    background: #b72b24;
+    color: white;
+    font-weight: bold;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+}
+
+.info {
+    padding: 20px;
+    background: #f0d09c;
+    border: 2px solid #76502e;
+}
+
+.info h3 {
+    margin: 10px 0;
+    font-size: 15px;
+}
+
+.info p {
+    font-size: 12px;
+}
+
+/* Мотоцикл */
+
+.road {
+    position: relative;
+    margin-top: 35px;
+    height: 105px;
+    overflow: hidden;
+    background: #8d755c;
+    border-top: 5px solid #674b32;
+    border-bottom: 5px solid #674b32;
+}
+
+.bike {
+    position: absolute;
+    top: 12px;
+    left: -150px;
+    font-size: 65px;
+    animation: ride 9s linear infinite;
+}
+
+@keyframes ride {
+    from { left: -150px; }
+    to { left: 110%; }
+}
+
+/* Бегущая строка */
+
+.ticker {
+    margin-top: 25px;
+    overflow: hidden;
+    background: #b52b24;
+    color: white;
+    border: 3px solid #63241d;
+    padding: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.ticker span {
+    display: inline-block;
+    animation: ticker 18s linear infinite;
+}
+
+@keyframes ticker {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+}
+
+footer {
+    padding: 35px 10px;
+    text-align: center;
+    line-height: 2;
+    font-size: 12px;
+    font-weight: bold;
+    color: #583b26;
+}
+
+@media(max-width: 550px) {
+    header {
+        flex-direction: column;
+    }
+
+    .hero {
+        padding: 30px 15px;
+    }
+
+    .section {
+        padding: 22px;
+    }
+
+    .news-label {
+        margin: -22px -22px 22px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky">
+
+<div class="sun"></div>
+<div class="hills"></div>
+<div class="tree">🌳</div>
+<div class="tree two">🌳</div>
+
+<div class="village-sign">Д. СУХОЕ</div>
+
+<div class="container">
+
+<header>
+    <div class="logo">🏍️ RUDESKTOP</div>
+    <div class="live">🔴 ПРЯМОЙ ЭФИР</div>
+</header>
+
+<div class="hero">
+
+    <div class="emoji">🏜️</div>
+
+    <h1>RuDesktop<br>for Girl</h1>
+
+    <p>
+        Здравствуйте, жители деревни Сухое!
+        Сегодня у нас важное событие.
+        В деревню завезли новый RuDesktop.
+    </p>
+
+    <div class="buttons">
+
+        <a class="btn"
+           href="https://github.com/ТВОЙ-НИК/rudesktop-girl/releases/latest/download/rudesktop-3.1.278-x64.msi">
+           📥 СКАЧАТЬ RUDESKTOP
+        </a>
+
+        <a class="btn secondary" href="#news">
+           📺 НОВОСТИ ДЕРЕВНИ
+        </a>
+
+    </div>
+
+</div>
+
+<div class="ticker">
+    <span>
+    🔴 СРОЧНЫЕ НОВОСТИ: ГАЗЯВЫ НЕТ • КИРИКИ ИЩУТСЯ •
+    МЕСТНЫЙ МОТОЦИКЛИСТ ВЫЕХАЛ ЗА ГАЗЯВОЙ •
+    RUDESKTOP УЖЕ В ДЕРЕВНЕ СУХОЕ •
+    </span>
+</div>
+
+<section class="section">
+
+    <span class="news-label">📺 ПОСЛЕДНИЕ НОВОСТИ</span>
+
+    <h2 id="news">Что происходит в деревне?</h2>
+
+    <div class="info-grid">
+
+        <div class="info">
+            <div style="font-size:35px">⛽</div>
+            <h3>Газява закончилась</h3>
+            <p>
+                Местные жители требуют срочно
+                доставить запасы газявы.
+            </p>
+        </div>
+
+        <div class="info">
+            <div style="font-size:35px">⛏️</div>
+            <h3>Кирики пропали</h3>
+            <p>
+                Последний кирик был найден
+                возле старого дерева.
+            </p>
+        </div>
+
+        <div class="info">
+            <div style="font-size:35px">🏍️</div>
+            <h3>Мотоциклист выехал</h3>
+            <p>
+                По последним данным,
+                он направляется в соседнюю деревню.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>💻 Что такое RuDesktop?</h2>
+
+    <p>
+        RuDesktop — программа для удалённого доступа
+        к компьютерам. С её помощью можно подключаться
+        к другому компьютеру и управлять им удалённо.
+    </p>
+
+</section>
+
+<section class="section">
+
+    <span class="news-label">📦 ПОСТАВКА ИЗ СОСЕДНЕЙ ДЕРЕВНИ</span>
+
+    <h2>Скачать программу</h2>
+
+    <p>
+        Версия: 3.1.278<br>
+        Файл: rudesktop-3.1.278-x64.msi<br>
+        Система: Windows x64
+    </p>
+
+    <div class="buttons">
+
+        <a class="btn"
+           href="https://github.com/ТВОЙ-НИК/rudesktop-girl/releases/latest/download/rudesktop-3.1.278-x64.msi">
+           💜 ЗАБРАТЬ УСТАНОВЩИК
+        </a>
+
+    </div>
+
+    <p style="margin-top:20px;font-size:12px">
+        Скачивание установщика. Перед запуском проверь
+        источник файла и цифровую подпись.
+    </p>
+
+</section>
+
+<div class="road">
+    <div class="bike">🏍️</div>
+</div>
+
+<footer>
+    ДЕРЕВНЯ СУХОЕ © 2026<br>
+    Газявы нет. Кирики тоже нет.<br>
+    Но RuDesktop работает. 💀
+</footer>
+
+</div>
+</div>
+
+</body>
+</html>

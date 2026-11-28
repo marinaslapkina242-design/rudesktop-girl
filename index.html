@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08090d">
-<title>RuDesktop — Деревня Сухое</title>
+<title>RuDesktop — Remote Access</title>
 
 <style>
 * {
@@ -17,7 +17,6 @@
 :root {
     --bg: #08090d;
     --panel: #11131b;
-    --panel2: #161824;
     --purple: #8b5cf6;
     --blue: #6366f1;
     --text: #f4f4f8;
@@ -30,13 +29,11 @@ html {
 }
 
 body {
-    font-family: Inter, Arial, sans-serif;
+    font-family: Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     overflow-x: hidden;
 }
-
-/* BACKGROUND */
 
 body::before {
     content: "";
@@ -69,8 +66,6 @@ body::before {
         radial-gradient(2px 2px at 50% 40%, #ffffff33 50%, transparent),
         radial-gradient(1px 1px at 90% 50%, #ffffff55 50%, transparent);
 }
-
-/* LAYOUT */
 
 .container {
     position: relative;
@@ -113,30 +108,21 @@ header {
     box-shadow: 0 0 25px #7455ed55;
 }
 
-.live {
+.nav {
     display: flex;
+    gap: 25px;
     align-items: center;
-    gap: 8px;
-    color: #ff7777;
-    background: rgba(255,60,60,.08);
-    border: 1px solid rgba(255,80,80,.15);
-    padding: 9px 14px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: bold;
 }
 
-.live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ff4d4d;
-    box-shadow: 0 0 10px #ff4d4d;
-    animation: pulse 1.5s infinite;
+.nav a {
+    text-decoration: none;
+    color: #a5a5b7;
+    font-size: 13px;
+    transition: .2s;
 }
 
-@keyframes pulse {
-    50% { opacity: .4; }
+.nav a:hover {
+    color: white;
 }
 
 /* HERO */
@@ -145,12 +131,13 @@ header {
     position: relative;
     overflow: hidden;
     margin-top: 40px;
-    padding: 75px 30px;
+    padding: 80px 30px;
     text-align: center;
-    background:
-        linear-gradient(135deg,
-            rgba(24,22,42,.95),
-            rgba(12,14,22,.97));
+    background: linear-gradient(
+        135deg,
+        rgba(24,22,42,.95),
+        rgba(12,14,22,.97)
+    );
     border: 1px solid rgba(139,92,246,.2);
     border-radius: 28px;
     box-shadow: 0 20px 80px #00000040;
@@ -165,7 +152,6 @@ header {
     width: 500px;
     height: 400px;
     background: radial-gradient(circle,#7954f633,transparent 70%);
-    pointer-events: none;
 }
 
 .hero-content {
@@ -174,9 +160,9 @@ header {
 }
 
 .planet {
-    width: 85px;
-    height: 85px;
-    margin: 0 auto 25px;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 30px;
     border-radius: 50%;
     background: linear-gradient(135deg,#a78bfa,#4338ca 60%,#17132f);
     box-shadow:
@@ -188,20 +174,20 @@ header {
 .planet::after {
     content: "";
     position: absolute;
-    width: 130px;
+    width: 140px;
     height: 35px;
     border: 3px solid #a78bfa;
     border-radius: 50%;
     transform: rotate(-25deg);
-    top: 26px;
-    left: -23px;
+    top: 28px;
+    left: -25px;
     opacity: .7;
 }
 
 .hero h1 {
-    font-size: clamp(35px,6vw,65px);
+    font-size: clamp(40px,7vw,72px);
     font-weight: 900;
-    letter-spacing: -2px;
+    letter-spacing: -3px;
     background: linear-gradient(90deg,#ffffff,#c4b5fd,#818cf8);
     -webkit-background-clip: text;
     background-clip: text;
@@ -210,7 +196,7 @@ header {
 
 .subtitle {
     color: var(--muted);
-    max-width: 620px;
+    max-width: 650px;
     margin: 20px auto;
     line-height: 1.8;
     font-size: 16px;
@@ -264,36 +250,35 @@ header {
     background: rgba(139,92,246,.15);
 }
 
-/* TICKER */
+/* STATUS */
 
-.ticker {
+.status {
     margin-top: 25px;
-    overflow: hidden;
-    border: 1px solid var(--border);
+    padding: 15px 20px;
     background: #10121a;
+    border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 16px;
-    white-space: nowrap;
-    color: #c4b5fd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #a5a5b7;
     font-size: 13px;
-    font-weight: bold;
 }
 
-.ticker span {
-    display: inline-block;
-    animation: ticker 28s linear infinite;
-}
-
-@keyframes ticker {
-    from { transform: translateX(100%); }
-    to { transform: translateX(-100%); }
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    box-shadow: 0 0 12px #8b5cf6;
 }
 
 /* SECTIONS */
 
 .section {
     margin-top: 25px;
-    padding: 30px;
+    padding: 35px;
     background: rgba(17,19,27,.85);
     border: 1px solid var(--border);
     border-radius: 22px;
@@ -306,7 +291,7 @@ header {
 }
 
 .section h2 {
-    font-size: 23px;
+    font-size: 25px;
     margin-bottom: 20px;
     letter-spacing: -.5px;
 }
@@ -317,7 +302,7 @@ header {
     font-size: 14px;
 }
 
-.news-label {
+.label {
     display: inline-block;
     margin-bottom: 22px;
     padding: 9px 13px;
@@ -329,7 +314,7 @@ header {
     font-weight: bold;
 }
 
-/* CARDS */
+/* FEATURES */
 
 .info-grid {
     display: grid;
@@ -338,7 +323,7 @@ header {
 }
 
 .info {
-    padding: 23px;
+    padding: 25px;
     background: linear-gradient(145deg,#191b28,#11131b);
     border: 1px solid rgba(255,255,255,.06);
     border-radius: 18px;
@@ -359,7 +344,7 @@ header {
     align-items: center;
     justify-content: center;
     background: rgba(139,92,246,.1);
-    font-size: 24px;
+    font-size: 23px;
 }
 
 .info h3 {
@@ -388,42 +373,16 @@ header {
     color: white;
 }
 
-/* ROAD */
-
-.road {
-    position: relative;
-    height: 120px;
-    overflow: hidden;
-    margin-top: 35px;
-    border-radius: 20px;
-    background:
-        radial-gradient(ellipse at 50% 100%,#171529,#090a0f 70%);
-    border: 1px solid rgba(139,92,246,.12);
+.download-card {
+    margin-top: 20px;
+    padding: 25px;
+    background: linear-gradient(145deg,#191b28,#0c0e15);
+    border: 1px solid rgba(139,92,246,.2);
+    border-radius: 18px;
 }
 
-.road::before {
-    content: "";
-    position: absolute;
-    top: 60%;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(90deg,transparent,#8b5cf6,transparent);
-    box-shadow: 0 0 20px #8b5cf6;
-}
-
-.bike {
-    position: absolute;
-    top: 20px;
-    left: -100px;
-    font-size: 60px;
-    filter: drop-shadow(0 0 15px #8b5cf655);
-    animation: ride 12s linear infinite;
-}
-
-@keyframes ride {
-    from { left: -100px; }
-    to { left: 110%; }
+.download-card h3 {
+    margin-bottom: 10px;
 }
 
 /* FOOTER */
@@ -452,6 +411,12 @@ footer span {
         gap: 15px;
     }
 
+    .nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
     .hero {
         padding: 55px 20px;
     }
@@ -467,13 +432,7 @@ footer span {
     .btn {
         width: 100%;
     }
-
-    .ticker {
-        font-size: 11px;
-    }
 }
-
-/* SMOOTH SCROLL REVEAL FEEL */
 
 ::selection {
     background: #8b5cf6;
@@ -489,157 +448,163 @@ footer span {
 <div class="container">
 
 <header>
+
     <div class="logo">
         <div class="logo-icon">✦</div>
         RUDESKTOP
     </div>
 
-    <div class="live">
-        <div class="live-dot"></div>
-        ПРЯМОЙ ЭФИР
-    </div>
+    <nav class="nav">
+        <a href="#about">О программе</a>
+        <a href="#features">Возможности</a>
+        <a href="#download">Скачать</a>
+    </nav>
+
 </header>
 
 <!-- HERO -->
 
 <div class="hero">
+
     <div class="hero-content">
 
         <div class="planet"></div>
 
-        <h1>RuDesktop<br>for Girl</h1>
+        <h1>RuDesktop</h1>
 
         <p class="subtitle">
-            Здравствуйте, жители деревни Сухое.
-            Сегодня у нас важное событие.
-            В деревню завезли новый RuDesktop.
-            Технологии будущего уже здесь.
+            Удалённый доступ к компьютерам.
+            Подключайтесь, управляйте и работайте
+            с устройствами дистанционно.
         </p>
 
         <div class="buttons">
 
             <a class="btn primary"
                href="https://github.com/marinaslapkina242-design/rudesktop-girl/releases/latest/download/rudesktop-3.1.278-x64.msi">
-               ↓ СКАЧАТЬ RUDESKTOP
+                ↓ Скачать RuDesktop
             </a>
 
-            <a class="btn secondary" href="#news">
-               ◈ НОВОСТИ ДЕРЕВНИ
+            <a class="btn secondary" href="#about">
+                Подробнее
             </a>
 
         </div>
 
     </div>
+
 </div>
 
-<!-- TICKER -->
+<!-- STATUS -->
 
-<div class="ticker">
-    <span>
-    ◈ СРОЧНЫЕ НОВОСТИ: ГАЗЯВЫ НЕТ
-    • КИРИКИ ИЩУТСЯ
-    • МЕСТНЫЙ МОТОЦИКЛИСТ ВЫЕХАЛ ЗА ГАЗЯВОЙ
-    • RUDESKTOP УЖЕ В ДЕРЕВНЕ СУХОЕ
-    •
-    </span>
+<div class="status">
+    <div class="status-dot"></div>
+    Удалённое подключение и управление устройствами
 </div>
-
-<!-- NEWS -->
-
-<section class="section">
-
-    <span class="news-label">◈ ПОСЛЕДНИЕ НОВОСТИ</span>
-
-    <h2 id="news">Что происходит в деревне?</h2>
-
-    <div class="info-grid">
-
-        <div class="info">
-            <div class="info-icon">⛽</div>
-            <h3>Газява закончилась</h3>
-            <p>
-                Местные жители требуют срочно
-                доставить запасы газявы.
-            </p>
-        </div>
-
-        <div class="info">
-            <div class="info-icon">⛏</div>
-            <h3>Кирики пропали</h3>
-            <p>
-                Последний кирик был найден
-                возле старого дерева.
-            </p>
-        </div>
-
-        <div class="info">
-            <div class="info-icon">🏍</div>
-            <h3>Мотоциклист выехал</h3>
-            <p>
-                По последним данным,
-                он направляется в соседнюю деревню.
-            </p>
-        </div>
-
-    </div>
-
-</section>
 
 <!-- ABOUT -->
 
-<section class="section">
+<section class="section" id="about">
 
-    <span class="news-label">◈ ИНФОРМАЦИЯ</span>
+    <span class="label">О ПРОГРАММЕ</span>
 
     <h2>Что такое RuDesktop?</h2>
 
     <p>
-        RuDesktop — программа для удалённого доступа
-        к компьютерам. С её помощью можно подключаться
-        к другому компьютеру и управлять им удалённо.
+        RuDesktop — программа для удалённого доступа к компьютерам.
+        Она позволяет подключаться к другому устройству,
+        просматривать его экран и управлять компьютером
+        дистанционно.
     </p>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+
+    <span class="label">ВОЗМОЖНОСТИ</span>
+
+    <h2>Всё необходимое</h2>
+
+    <div class="info-grid">
+
+        <div class="info">
+            <div class="info-icon">⌘</div>
+            <h3>Удалённое управление</h3>
+            <p>
+                Управляйте удалённым компьютером
+                через подключение.
+            </p>
+        </div>
+
+        <div class="info">
+            <div class="info-icon">◈</div>
+            <h3>Подключение</h3>
+            <p>
+                Подключайтесь к удалённым устройствам
+                для выполнения задач.
+            </p>
+        </div>
+
+        <div class="info">
+            <div class="info-icon">▣</div>
+            <h3>Работа с экраном</h3>
+            <p>
+                Просматривайте экран удалённого устройства
+                и взаимодействуйте с ним.
+            </p>
+        </div>
+
+    </div>
 
 </section>
 
 <!-- DOWNLOAD -->
 
-<section class="section">
+<section class="section" id="download">
 
-    <span class="news-label">◈ ПОСТАВКА ИЗ СОСЕДНЕЙ ДЕРЕВНИ</span>
+    <span class="label">ЗАГРУЗКА</span>
 
-    <h2>Скачать программу</h2>
+    <h2>Скачать RuDesktop</h2>
 
-    <div class="download-box">
-        <strong>Версия:</strong> 3.1.278<br>
-        <strong>Файл:</strong> rudesktop-3.1.278-x64.msi<br>
-        <strong>Система:</strong> Windows x64
-    </div>
+    <p>
+        Установщик для Windows x64.
+    </p>
 
-    <div class="buttons">
+    <div class="download-card">
 
-        <a class="btn primary"
-           href="https://github.com/marinaslapkina242-design/rudesktop-girl/releases/latest/download/rudesktop-3.1.278-x64.msi">
-           ↓ ЗАБРАТЬ УСТАНОВЩИК
-        </a>
+        <h3>RuDesktop 3.1.278</h3>
+
+        <div class="download-box">
+            <strong>Версия:</strong> 3.1.278<br>
+            <strong>Файл:</strong> rudesktop-3.1.278-x64.msi<br>
+            <strong>Платформа:</strong> Windows x64<br>
+            <strong>Формат:</strong> MSI
+        </div>
+
+        <div class="buttons">
+
+            <a class="btn primary"
+               href="https://github.com/marinaslapkina242-design/rudesktop-girl/releases/latest/download/rudesktop-3.1.278-x64.msi">
+                ↓ Скачать установщик
+            </a>
+
+        </div>
 
     </div>
 
     <p style="margin-top:20px;font-size:12px">
-        Перед запуском проверь источник файла и его цифровую подпись.
+        Перед установкой проверьте источник файла и его цифровую подпись.
     </p>
 
 </section>
 
-<!-- ROAD -->
-
-<div class="road">
-    <div class="bike">🏍️</div>
-</div>
+<!-- FOOTER -->
 
 <footer>
-    ДЕРЕВНЯ СУХОЕ © 2026<br>
-    Газявы нет. Кирики тоже нет.<br>
-    <span>Но RuDesktop работает.</span>
+    RuDesktop © 2026<br>
+    <span>Remote access. Simple and convenient.</span>
 </footer>
 
 </div>
